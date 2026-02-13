@@ -1,0 +1,95 @@
+.global-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    var(--navbar-gradient-angle, 90deg),
+    var(--navbar-gradient-start, hsl(var(--color-bg))),
+    var(--navbar-gradient-end, hsl(var(--color-surface)))
+  );
+  padding: 0 1.2rem;
+  height: var(--navbar-height, 60px);
+  min-height: var(--navbar-height, 60px);
+  border-bottom: 2px solid var(--navbar-border, hsl(var(--color-border) / 0.5));
+  box-shadow: var(--navbar-shadow, 0 2px 6px hsl(var(--color-bg) / 0.55));
+  width: 100%;
+}
+
+.global-nav .nav-logo {
+  font-size: var(--navbar-title-size, 1.2rem);
+  font-weight: var(--navbar-title-weight, 700);
+  letter-spacing: var(--navbar-title-letter-spacing, 0.01em);
+  color: var(--navbar-title, hsl(var(--color-title))) !important;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--navbar-text, hsl(var(--color-text)));
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--navbar-link, hsl(var(--color-text)));
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--navbar-link-hover, hsl(var(--color-accent)));
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid var(--navbar-link-active, hsl(var(--color-accent)));
+}
+
+.nav-links-logout {
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .global-nav {
+    position: sticky;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background-color: var(--navbar-menu-bg, hsl(var(--color-surface)));
+    width: 100%;
+    padding: 1rem 0;
+    gap: 0.8rem;
+    border-bottom: 1px solid var(--navbar-border, hsl(var(--color-border) / 0.5));
+    z-index: 99;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}

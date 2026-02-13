@@ -1,0 +1,120 @@
+/* ==========================================================
+   Layout Utilities - page/grid/modal spacing only
+   ========================================================== */
+
+:root {
+  --layout-gap-xs: 0.35rem;
+  --layout-gap-sm: 0.55rem;
+  --layout-gap-md: 0.75rem;
+  --layout-gap-lg: 1rem;
+  --layout-gap-xl: 1.25rem;
+  --layout-max-width: 1200px;
+  --layout-pad-x: 0.75rem;
+  --layout-pad-y: 0.5rem;
+  --layout-card-pad: 0.85rem;
+}
+
+.page-stack {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap-lg);
+  flex: 1 1 auto;
+}
+
+.page-stack--center {
+  align-items: center;
+}
+
+.page-stack--tight {
+  gap: var(--layout-gap-md);
+}
+
+.page-shell {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: var(--layout-pad-y) var(--layout-pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap-lg);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.page-shell--full {
+  max-width: none;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap-xs);
+}
+
+.page-header--center {
+  text-align: center;
+  align-items: center;
+}
+
+.page-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap-md);
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--layout-gap-md);
+  width: 100%;
+  min-height: 0;
+}
+
+.page-grid--dashboard {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.page-grid--two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-grid--split {
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 2fr);
+}
+
+.page-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.dashboard-grid.page-grid--two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-grid.page-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.card-shell {
+  padding: var(--layout-card-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap-sm);
+  min-height: 0;
+}
+
+.table-shell {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    padding: 0.5rem 0.5rem;
+  }
+
+  .page-grid--two-col,
+  .page-grid--split {
+    grid-template-columns: 1fr;
+  }
+}

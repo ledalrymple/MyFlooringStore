@@ -1,0 +1,44 @@
+﻿# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node/JS build output
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.vite/
+.cache/
+coverage/
+
+# Editor/OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Env files (keep example if present)
+.env
+.env.*
+!.env.example
+
+# Certificates and keys
+*.pem
+*.pfx
+*.p12
+*.key
+*.crt
+*.cer
+*.der
+
+# Misc
+*.local
+.tmp/
+tmp/
+temp/
+backend.env
+frontend.env

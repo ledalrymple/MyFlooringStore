@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/_shared/global.css">
+  <title>FighterClan Login</title>
+  <style>
+    body { max-width: 520px; margin: 40px auto; padding: 0 16px; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 6px; font-weight: 600; }
+    input { padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+    button { padding: 10px 12px; border: 0; border-radius: 6px; background: #111827; color: #fff; font-weight: 700; cursor: pointer; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .status { margin-top: 12px; white-space: pre-wrap; background: #f3f4f6; padding: 10px; border-radius: 6px; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>FighterClan Login</h1>
+  <p>Sign in to continue.</p>
+
+  <form id="loginForm" action="javascript:void(0)">
+    <label>
+      Email
+      <input type="email" id="email" name="email" autocomplete="email" required />
+    </label>
+    <label>
+      Password
+      <input type="password" id="password" name="password" autocomplete="current-password" required />
+    </label>
+    <div class="row">
+      <button type="submit">Log In</button>
+      <button type="button" id="checkSession">Check Session</button>
+    </div>
+  </form>
+
+  <div id="message" class="status" hidden></div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('message');
+    const checkBtn = document.getElementById('checkSession');
+
+    function showMessage(text, isError) {
+      msg.hidden = false;
+      msg.textContent = text;
+      msg.classList.toggle('error', Boolean(isError));
+    }
+
+    async function handleResponse(res) {
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (err) {
+        data = null;
+      }
+      if (!res.ok) {
+        const message = data?.message || data?.error || `Request failed (${res.status})`;
+        showMessage(message, true);
+        return null;
+      }
+      return data;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      showMessage('Submitting...', false);
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await handleResponse(res);
+        if (data) {
+          showMessage('Login successful. Redirecting...', false);
+          window.location.href = '/war/overview';
+        }
+      } catch (err) {
+        showMessage('Network error. Please try again.', true);
+      }
+    });
+
+    async function checkSession(autoRedirect) {
+      showMessage('Checking session...', false);
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'include' });
+        const data = await handleResponse(res);
+        if (data) {
+          if (autoRedirect) {
+            window.location.href = '/war/overview';
+            return;
+          }
+          showMessage(JSON.stringify(data, null, 2), false);
+        }
+      } catch (err) {
+        showMessage('Network error. Please try again.', true);
+      }
+    }
+
+    checkBtn.addEventListener('click', () => {
+      checkSession(false);
+    });
+
+    // Auto-redirect if already logged in
+    checkSession(true);
+  </script>
+</body>
+</html>

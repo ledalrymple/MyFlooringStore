@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>734 Floors | Products</title>
+    <link rel="stylesheet" href="/global.css" />
+  </head>
+
+  <body>
+    <!-- 🔹 Global Navigation -->
+    <nav class="global-nav">
+      <div class="nav-logo">734 Floors</div>
+      <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/products.html" class="active">Products</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="https://sales.734floors.com/login">Login</a></li>
+      </ul>
+    </nav>
+
+    <!-- 🔹 Main Content -->
+    <main>
+      <div class="page-card">
+        <div class="page-content">
+          <h1>Our Products</h1>
+          <p>
+            Explore durable, stylish flooring — built to last and designed to fit your space beautifully.
+          </p>
+
+          <div class="product-grid">
+            <div class="product-card">
+              <h3>🪵 Hardwood & Laminate</h3>
+              <p>Timeless wood looks with durable finishes for lasting appeal.</p>
+              <p class="fun-fact">🌳 Laminate can mimic over 100 real wood species — sustainably.</p>
+            </div>
+
+            <div class="product-card">
+              <h3>🧱 Tile & Stone</h3>
+              <p>Elegant, water-resistant options for kitchens and baths.</p>
+              <p class="fun-fact">💡 Porcelain tile can handle 1200°F — great for heated floors.</p>
+            </div>
+
+            <div class="product-card">
+              <h3>🧩 Luxury Vinyl Plank</h3>
+              <p>Affordable, modern, and waterproof — perfect for busy families.</p>
+              <p class="fun-fact">💧 LVP is 100% waterproof — ideal for Michigan basements.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a href="https://sales.734floors.com/sales-specials" class="btn">Online Store</a>
+          <a href="https://sales.734floors.com/customer-signup" class="btn">Request a Quote</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- 🔹 Footer -->
+    <footer>
+      © <span id="year"></span> 734 Floors • Belleville, MI
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const toggle = document.querySelector(".menu-toggle");
+      const links = document.querySelector(".nav-links");
+      toggle.addEventListener("click", () => links.classList.toggle("open"));
+    </script>
+  </body>
+</html>

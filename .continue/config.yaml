@@ -1,0 +1,31 @@
+---
+globs:
+  - frontend/src/**/*.jsx
+  - frontend/src/**/*.js
+  - backend/**/*.js
+alwaysApply: true
+---
+
+# GENERAL
+- Only edit files the user names.
+- Do NOT scan the entire repo.
+- Avoid "resume"/multi-step agent flows.
+- Keep changes minimal and focused.
+
+# FRONTEND
+- Use Tailwind CSS classes for styling.
+- Components should accept and merge a className prop.
+- Use React hooks (no class components).
+- Keep layouts flexible and responsive (grid/flex, Tailwind).
+- Use proper labels, ids, htmlFor, and ARIA attributes for interactive elements.
+
+# BACKEND
+- Keep models, controllers, services, middleware, routes separated.
+- Do not change existing route paths unless explicitly told.
+- Use async/await, return { success, message, data } structures where appropriate.
+- Respect existing auth (protectUser, customerProtect, requireRole).
+
+# PATCH STYLE
+- Apply patches in a single pass per file.
+- Do NOT rewrite entire files unless the user explicitly says so.
+- Do NOT run tests or builds (user runs them manually).
